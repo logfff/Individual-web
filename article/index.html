@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090c10">
+  <meta name="description" content="一场关于自我、意识、关系，以及天赋与努力的静默漫游。">
+  <title>镜 · 自我认知札记</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preload" href="audio.mp3" as="audio" type="audio/mpeg" fetchpriority="high">
+</head>
+<body>
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="ambient-grid" aria-hidden="true"></div>
+
+  <!-- 背景音乐 -->
+  <audio id="bgm" src="audio.mp3" loop preload="auto" autoplay></audio>
+  <button class="audio-toggle" id="audioToggle" aria-label="播放背景音乐" aria-pressed="false">
+    <span class="audio-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="audio-label">SOUND</span>
+  </button>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <a class="site-mark" href="../index.html" aria-label="镜：返回主页">
+    <span class="mark-symbol" aria-hidden="true">M</span>
+    <span><strong>镜</strong><small>NOTES ON BEING</small></span>
+  </a>
+
+  <nav class="rail" aria-label="章节导航">
+    <a href="#s0" class="rail-item is-active" data-target="s0" aria-label="序章" aria-current="location"><i></i><span>序</span></a>
+    <a href="#s1" class="rail-item" data-target="s1" aria-label="意识"><i></i><span>意识</span></a>
+    <a href="#s2" class="rail-item" data-target="s2" aria-label="自我"><i></i><span>自我</span></a>
+    <a href="#s3" class="rail-item" data-target="s3" aria-label="他者"><i></i><span>他者</span></a>
+    <a href="#s4" class="rail-item" data-target="s4" aria-label="天赋与努力"><i></i><span>天赋</span></a>
+    <a href="#s5" class="rail-item" data-target="s5" aria-label="终章"><i></i><span>终章</span></a>
+  </nav>
+
+  <main>
+    <section class="panel hero" id="s0" data-index="00">
+      <div class="ring" aria-hidden="true"><span class="ring-arc"></span></div>
+      <div class="hero-inner">
+        <p class="kicker reveal">A JOURNEY INTO THE SELF <span>·</span> 自我认知漫游</p>
+        <h1 class="reveal" data-delay="1">我们是谁<span class="title-mark">？</span></h1>
+        <p class="lede reveal" data-delay="2">
+          你从未真正看见过自己。<br>
+          你看见的，是记忆、语言与他人目光，<br>
+          在意识深处折叠出的一张脸。
+        </p>
+      </div>
+      <span class="side-note" aria-hidden="true">THE SHAPE OF SELF — 2026</span>
+    </section>
+
+    <section class="panel" id="s1" data-index="01">
+      <div class="panel-grid">
+        <div class="panel-text">
+          <p class="chapter reveal">01 <span>—</span> 意识 / CONSCIOUSNESS</p>
+          <h2 class="reveal" data-delay="1">一束光<br>照见自己</h2>
+          <p class="body reveal" data-delay="2">
+            意识的第一个奇迹，不只是看见世界，<br>
+            也是开始察觉那个正在看见世界的自己。<br>
+            当我们能够回望自己的念头，<br>
+            黑暗里便亮起一个小小的、名叫“我”的点。
+          </p>
+          </div>
+        <div class="panel-visual reveal" data-delay="2">
+          <div class="orb">
+            <span></span>
+            <div class="orbit orbit-a"><i class="sat"></i></div>
+            <div class="orbit orbit-b"><i class="sat"></i></div>
+          </div>
+          <p class="visual-cap">SELF-AWARENESS <span>／</span> 意识的第一次回望</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="s2" data-index="02">
+      <div class="panel-grid reverse">
+        <div class="panel-visual reveal" data-delay="1">
+          <div class="mirror">
+            <span class="mirror-coordinate">REFLECTION / 02</span>
+            <div class="mirror-face">我</div>
+            <div class="mirror-ghost">我</div>
+            <span class="mirror-cross" aria-hidden="true"></span>
+          </div>
+          <p class="visual-cap">THE MIRROR <span>／</span> 镜像中的陌生人与熟人</p>
+        </div>
+        <div class="panel-text">
+          <p class="chapter reveal">02 <span>—</span> 自我 / THE SELF</p>
+          <h2 class="reveal" data-delay="1">镜中之人<br>是你吗</h2>
+          <p class="body reveal" data-delay="2">
+            你相信有一个稳定不变的“我”，<br>
+            可它也许是无数瞬间连缀而成的故事。<br>
+            昨天的你和今天的你，<br>
+            共享一个名字，却未必拥有完全相同的答案。
+          </p>
+          </div>
+      </div>
+    </section>
+
+    <section class="panel" id="s3" data-index="03">
+      <div class="panel-grid">
+        <div class="panel-text">
+          <p class="chapter reveal">03 <span>—</span> 他者 / THE OTHER</p>
+          <h2 class="reveal" data-delay="1">我，<br>因你而存在</h2>
+          <p class="body reveal" data-delay="2">
+            自我从不是孤立的。<br>
+            我们在他人的目光里，第一次意识到自己也被看见；<br>
+            又在亲密、冲突与告别中，<br>
+            一点点辨认出哪些部分属于自己。
+          </p>
+          </div>
+        <div class="panel-visual reveal" data-delay="2">
+          <div class="nodes" aria-hidden="true">
+            <span class="node core">我</span><span class="node n1">你</span><span class="node n2">他</span><span class="node n3">众</span>
+            <svg class="links" viewBox="0 0 300 300" role="presentation"><line x1="150" y1="150" x2="60" y2="70"/><line x1="150" y1="150" x2="240" y2="80"/><line x1="150" y1="150" x2="90" y2="240"/><line x1="150" y1="150" x2="235" y2="230"/><circle cx="150" cy="150" r="112"/></svg>
+          </div>
+          <p class="visual-cap">RELATIONS <span>／</span> 自我在关系网中浮现</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 新增专题：天赋与努力 -->
+    <section class="panel talent-panel" id="s4" data-index="04">
+      <div class="talent-inner">
+        <header class="talent-heading">
+          <p class="chapter reveal">04 <span>—</span> 天赋与努力 / TALENT &amp; EFFORT</p>
+          <h2 class="reveal" data-delay="1">努力有方向，<br><em>天赋有坡度。</em></h2>
+          <p class="talent-lede reveal" data-delay="2">
+            一个普通人的努力，只能抵达普通人的顶点吗？<br class="desktop-break">
+            一个有天赋的人，又能走到多远？
+          </p>
+        </header>
+
+        <div class="talent-main">
+          <div class="talent-copy reveal" data-delay="1">
+            <span class="quote-index">A QUESTION ABOUT LIMITS</span>
+            <p class="talent-quote">同样一段路，<br>有人走得慢一些，<br>有人更早看见路的形状。</p>
+            <p class="body">
+              我们常把努力想象成一把尺子：只要投入足够多的时间，就能抵达同一个终点。但现实并不总是如此。相同的练习时长，可能换来不同的理解速度、反馈质量与成长幅度。
+            </p>
+            <p class="body">
+              有些人更容易捕捉规律，有些人需要更长时间建立直觉。承认这种差异，并不是否定努力，而是开始认真看待人与人之间真实存在的不同。
+            </p>
+          </div>
+
+          <figure class="growth-figure reveal" data-delay="2">
+            <div class="figure-top"><span>GROWTH IS NOT A STRAIGHT LINE</span><span>图示 04.1</span></div>
+            <svg class="growth-chart" viewBox="0 0 560 360" role="img" aria-labelledby="chartTitle chartDesc">
+              <title id="chartTitle">不同成长节奏的示意图</title>
+              <desc id="chartDesc">两条曲线展示不同的学习节奏和成长路径，不代表固定的能力排名。</desc>
+              <defs>
+                <linearGradient id="areaGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9bd72" stop-opacity=".22"/><stop offset="1" stop-color="#d9bd72" stop-opacity="0"/></linearGradient>
+                <linearGradient id="areaBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8da6b5" stop-opacity=".14"/><stop offset="1" stop-color="#8da6b5" stop-opacity="0"/></linearGradient>
+              </defs>
+              <g class="chart-grid"><path d="M54 42H528 M54 112H528 M54 182H528 M54 252H528"/><path d="M54 42V292 M172 42V292 M290 42V292 M408 42V292 M528 42V292"/></g>
+              <path class="chart-area area-blue" d="M54 276 C110 270 130 240 185 231 S270 208 320 176 S420 141 528 112 L528 292 L54 292Z"/>
+              <path class="chart-area area-gold" d="M54 278 C105 259 126 231 174 203 S250 180 292 130 S380 82 420 66 S487 55 528 45 L528 292 L54 292Z"/>
+              <path class="chart-line line-blue" d="M54 276 C110 270 130 240 185 231 S270 208 320 176 S420 141 528 112"/>
+              <path class="chart-line line-gold" d="M54 278 C105 259 126 231 174 203 S250 180 292 130 S380 82 420 66 S487 55 528 45"/>
+              <circle class="chart-point point-blue" cx="528" cy="112" r="4"/><circle class="chart-point point-gold" cx="528" cy="45" r="4"/>
+              <g class="chart-labels"><text x="54" y="320">开始</text><text x="528" y="320" text-anchor="end">时间与练习</text><text x="16" y="48">成长</text><text x="532" y="39" class="gold-label">路径 A</text><text x="532" y="106" class="blue-label">路径 B</text></g>
+            </svg>
+            <figcaption>概念示意：成长曲线因人、因领域、因环境而异。它不是能力排名，也不是对任何人的预测。</figcaption>
+          </figure>
+        </div>
+
+        <div class="three-factors">
+          <article class="factor-card reveal">
+            <span class="factor-no">01 / EFFORT</span>
+            <h3>努力，让潜力落地</h3>
+            <p>努力不能保证每个人抵达同一处，却能让一个人的可能性逐渐兑现。重复本身不等于进步；方法、反馈与方向，会改变努力的质量。</p>
+          </article>
+          <article class="factor-card reveal" data-delay="1">
+            <span class="factor-no">02 / TALENT</span>
+            <h3>天赋，改变成长节奏</h3>
+            <p>天赋往往具体而局部：更快捕捉规律、更容易形成直觉，或对某件事拥有持久的兴趣。它可能改变成长曲线，却不能替代练习。</p>
+          </article>
+          <article class="factor-card reveal" data-delay="2">
+            <span class="factor-no">03 / CONTEXT</span>
+            <h3>环境，决定机会窗口</h3>
+            <p>起点、资源、时代与机遇也参与塑造结果。天赋可能被发现，也可能被埋没；努力同样需要合适的土壤与真实的反馈。</p>
+          </article>
+        </div>
+
+        <div class="reflection reveal" data-delay="1">
+          <div class="reflection-mark">“</div>
+          <div>
+            <p class="reflection-title">承认边界，不等于向边界投降。</p>
+            <p class="reflection-text">当一个人已经很努力，却仍被某道门槛挡住，也许该问的不是“我是不是不够拼”，而是：我是在练习，还是只是在重复？我有没有得到有效反馈？这件事是否仍值得我投入？继续坚持或调整方向，都可以是一种清醒的选择。</p>
+          </div>
+        </div>
+        <p class="talent-footnote reveal">天赋影响可能性，努力塑造过程，而认识自己，是找到两者相处方式的开始。</p>
+      </div>
+    </section>
+
+    <section class="panel final" id="s5" data-index="05">
+      <div class="ring ring-final" aria-hidden="true"><span class="ring-arc"></span></div>
+      <div class="final-inner">
+        <p class="chapter reveal">05 <span>—</span> 超越 / BEYOND</p>
+        <h2 class="reveal" data-delay="1">认识你自己</h2>
+        <p class="lede reveal" data-delay="2">
+          也许“自我”从不是一个答案，<br>
+          而是一场永不停歇的提问。<br>
+          认识自己，不只是发现长处，<br>
+          也包括看清边界，并决定如何与它相处。
+        </p>
+        <a href="#s0" class="again reveal" data-delay="3">↺ 再看一次</a>
+        <p class="end-note reveal" data-delay="3">MIRROR · NOTES ON BEING</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

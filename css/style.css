@@ -1,0 +1,114 @@
+/* =========================================================
+   MIRROR / 博客主页
+   与专题页统一：暗色 + 暖金 +  Editorial
+   ========================================================= */
+:root {
+  color-scheme: dark;
+  --bg: #090c10;
+  --bg-soft: #10151b;
+  --ink: #edf0ed;
+  --body: #adb6b8;
+  --dim: #77838a;
+  --line: rgba(211, 222, 222, .13);
+  --accent: #d9bd72;
+  --accent-bright: #ecd69b;
+  --accent-soft: rgba(217, 189, 114, .13);
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --wrap: 1120px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.8; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 clamp(24px, 6vw, 60px); }
+a { color: inherit; text-decoration: none; }
+
+/* 背景颗粒感 */
+.grain { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .35;
+  background-image: radial-gradient(rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: 22px 22px; }
+
+/* 顶部 */
+.site-head { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between;
+  padding-top: 34px; padding-bottom: 34px; border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand-mark { display: grid; place-items: center; width: 40px; height: 40px;
+  border: 1px solid var(--accent); color: var(--accent); font: 600 18px/1 Georgia, serif; }
+.brand-txt { display: flex; flex-direction: column; }
+.brand-txt strong { font-size: 18px; letter-spacing: 3px; }
+.brand-txt small { font: 9px/1.4 "SFMono-Regular", Consolas, monospace; color: var(--dim); letter-spacing: 2px; }
+.top-nav { display: flex; gap: 32px; font-size: 13px; }
+.top-nav a { color: var(--dim); transition: color .4s var(--ease); position: relative; }
+.top-nav a:hover, .top-nav a.is-current { color: var(--accent); }
+
+main { position: relative; z-index: 1; }
+
+/* 引言 */
+.intro { padding: 120px 0 90px; }
+.eyebrow { font: 10px/1 "SFMono-Regular", Consolas, monospace; letter-spacing: 3px;
+  color: var(--accent); margin-bottom: 26px; }
+.intro h1 { font-size: clamp(2.4rem, 6vw, 4.6rem); line-height: 1.16; font-weight: 600; letter-spacing: 1px; }
+.intro-lede { margin-top: 30px; color: var(--body); font-size: clamp(1rem, 1.5vw, 1.15rem); }
+
+/* 专题卡片 */
+.featured { margin: 20px 0 110px; }
+.feature-card { position: relative; display: block; padding: clamp(30px, 5vw, 56px);
+  background: linear-gradient(135deg, var(--bg-soft), rgba(16,21,27,.4));
+  border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+  transition: border-color .45s var(--ease), transform .45s var(--ease), box-shadow .45s var(--ease); }
+.feature-card:hover { border-color: var(--accent); transform: translateY(-6px);
+  box-shadow: 0 24px 60px rgba(0,0,0,.4), 0 0 0 1px var(--accent-soft); }
+.feature-meta { display: flex; align-items: center; justify-content: space-between; }
+.feature-tag { font: 10px/1 "SFMono-Regular", Consolas, monospace; letter-spacing: 3px; color: var(--accent); }
+.feature-vol { font: 9px/1 "SFMono-Regular", Consolas, monospace; letter-spacing: 2px; color: var(--dim); }
+.feature-card h2 { margin-top: 26px; font-size: clamp(2rem, 4.5vw, 3.4rem); font-weight: 600; letter-spacing: 2px; }
+.feature-card p { margin-top: 16px; color: var(--body); line-height: 1.9; }
+.feature-foot { margin-top: 40px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+.feature-tags { font-size: 12px; color: var(--dim); }
+.feature-link { font-size: 13px; color: var(--accent); letter-spacing: 2px; transition: gap .3s; }
+.feature-card:hover .feature-link { text-shadow: 0 0 14px var(--accent-soft); }
+.feature-deco { position: absolute; right: -20px; top: -30px; font-size: 220px; color: rgba(217,189,114,.04); pointer-events: none; }
+
+/* 文章列表 */
+.section-head { display: flex; align-items: baseline; justify-content: space-between;
+  padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.section-head h2 { font-size: 22px; font-weight: 600; letter-spacing: 1px; }
+.section-head span { font: 9px/1 "SFMono-Regular", Consolas, monospace; letter-spacing: 2px; color: var(--dim); }
+.post { display: grid; grid-template-columns: 56px 1fr 30px; align-items: center; gap: 18px;
+  padding: 28px 4px; border-bottom: 1px solid var(--line); transition: background .4s var(--ease), padding .4s var(--ease); }
+.post:not(.post-empty):hover { background: rgba(217,189,114,.03); padding-left: 14px; }
+.post-no { font: 11px/1 "SFMono-Regular", Consolas, monospace; color: var(--accent); letter-spacing: 1px; }
+.post-body h3 { font-size: 18px; font-weight: 600; }
+.post-body p { margin-top: 6px; color: var(--body); font-size: 14px; }
+.post-date { display: block; margin-top: 10px; font: 10px/1 "SFMono-Regular", Consolas, monospace; color: var(--dim); letter-spacing: 1px; }
+.post-arrow { color: var(--dim); font-size: 18px; transition: color .3s, transform .3s; }
+.post:hover .post-arrow { color: var(--accent); transform: translate(3px,-3px); }
+.post-empty .post-body p { color: var(--dim); font-style: italic; }
+
+/* 关于 */
+.about { padding: 100px 0 90px; }
+.about p:last-child { color: var(--body); font-size: clamp(1rem, 1.5vw, 1.15rem); }
+
+/* 页脚 */
+.site-foot { position: relative; z-index: 1; display: flex; justify-content: space-between;
+  padding-top: 30px; padding-bottom: 40px; border-top: 1px solid var(--line);
+  font: 10px/1 "SFMono-Regular", Consolas, monospace; color: var(--dim); letter-spacing: 2px; }
+
+/* 揭示动画 */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .85s var(--ease), transform .85s var(--ease); }
+.reveal.in { opacity: 1; transform: none; }
+
+@media (max-width: 720px) {
+  .top-nav { gap: 16px; font-size: 12px; }
+  .top-nav a:nth-child(2) { display: none; }
+  .post { grid-template-columns: 40px 1fr 20px; gap: 10px; }
+  .site-foot { flex-direction: column; gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  .reveal { opacity: 1; transform: none; }
+}
